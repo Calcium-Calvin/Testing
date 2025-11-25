@@ -12,8 +12,8 @@ public class DatabaseConnection { // Class that handles database connections
             Class.forName("com.mysql.cj.jdbc.Driver"); // Load MySQL JDBC driver
             return DriverManager.getConnection(URL, USER, PASSWORD); // Connect to DB and return Connection
         } catch (Exception e) { // Catch driver or connection errors
-            e.printStackTrace(); // Print error details
-            return null; // Return null if connection fails
+             System.err.println("❌ Database connection failed: " + e.getMessage());
+            throw new RuntimeException(e);
         }
     }
 }

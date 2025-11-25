@@ -1,121 +1,273 @@
 package src.ui;
 
-import src.dao.ProductDAO; // Import Product DAO
-import src.model.Product; // Import Product model
-import javax.swing.*; // Swing UI
-import javax.swing.table.*; // Table UI
-import java.awt.*; // Layout
-import java.awt.event.*; // Mouse and button events
-import java.util.List; // List interface
+import src.dao.*;
+import src.model.*;
 
-public class ProductFrame extends JFrame { // Product management window
-    private JTable table; // Table to show products
-    private DefaultTableModel model; // Table model
-    private JTextField txtName, txtPrice, txtQty; // Form fields
-    private ProductDAO dao = new ProductDAO(); // DAO instance
+import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
+import java.awt.*;
+import java.awt.event.*;
+import java.text.NumberFormat;
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Locale;
+
+public class ProductFrame extends JFrame {
+
+    // ===== Components =====
+    private JTable table;
+    private DefaultTableModel model;
+
+    private JTextField txtName, txtPrice, txtQty;
+    private JComboBox<Category> cmbCategory;
+    private JComboBox<Brand> cmbBrand;
+    private JComboBox<Supplier> cmbSupplier;
+    private JTextField txtUnit;
+    private JLabel lblDate;
+
+    // ===== DAOs =====
+    private ProductDAO productDAO = new ProductDAO();
+    private CategoryDAO categoryDAO = new CategoryDAO();
+    private BrandDAO brandDAO = new BrandDAO();
+    private SupplierDAO supplierDAO = new SupplierDAO();
 
     public ProductFrame() {
-        setTitle("E-Commerce Product Management"); // Window title
-        setSize(600, 400); // Window size
-        setLayout(new BorderLayout()); // Border layout
-        setDefaultCloseOperation(EXIT_ON_CLOSE); // Close app on exit
-        setLocationRelativeTo(null); // Center window
+        setTitle("E-Commerce Product Management");
+        setSize(800, 500);
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setLocationRelativeTo(null);
+        setLayout(new BorderLayout(10, 10));
 
-        // Table setup
-        model = new DefaultTableModel(new String[]{"ID", "Name", "Price", "Quantity"}, 
-        0); // Column headers
-        table = new JTable(model); // Create table with model
-        loadProducts(); // Load data from DB
-        add(new JScrollPane(table), BorderLayout.CENTER); // Add table with scroll
+        // ===== Table Panel =====
+        model = new DefaultTableModel(new String[]{
+                "ID", "Name", "Category", "Brand", "Supplier",
+                "Unit", "Price", "Quantity", "Date Added"}, 0);
+        table = new JTable(model);
+        loadProducts();
+        add(new JScrollPane(table), BorderLayout.CENTER);
 
-        // Form setup
-        JPanel form = new JPanel(new GridLayout(10, 2)); // 4 rows, 2 columns
+        // ===== Form Panel =====
+        JPanel form = new JPanel(new GridLayout(6, 4, 5, 5));
+
+        // Row 1
+        form.add(new JLabel("Name:"));
         txtName = new JTextField();
-        txtPrice = new JTextField();
-        txtQty = new JTextField();
-        JButton btnAdd = new JButton("Add item");
-        JButton btnUpdate = new JButton("Update");
-        JButton btnDelete = new JButton("Delete");
+        form.add(txtName);
 
-        form.add(new JLabel("Name:")); form.add(txtName);
-        form.add(new JLabel("Price:")); form.add(txtPrice);
-        form.add(new JLabel("Quantity:")); form.add(txtQty);
-        form.add(btnAdd); form.add(btnUpdate);
+        form.add(new JLabel("Category:"));
+        cmbCategory = new JComboBox<>();
+        JButton btnAddCategory = new JButton("+");
+        btnAddCategory.setToolTipText("Add New Category");
+        JPanel catPanel = new JPanel(new BorderLayout());
+        catPanel.add(cmbCategory, BorderLayout.CENTER);
+        catPanel.add(btnAddCategory, BorderLayout.EAST);
+        form.add(catPanel);
+
+        // Row 2
+        form.add(new JLabel("Brand:"));
+        cmbBrand = new JComboBox<>();
+        JButton btnAddBrand = new JButton("+");
+        btnAddBrand.setToolTipText("Add New Brand");
+        JPanel brandPanel = new JPanel(new BorderLayout());
+        brandPanel.add(cmbBrand, BorderLayout.CENTER);
+        brandPanel.add(btnAddBrand, BorderLayout.EAST);
+        form.add(brandPanel);
+
+        form.add(new JLabel("Supplier:"));
+        cmbSupplier = new JComboBox<>();
+        JButton btnAddSupplier = new JButton("+");
+        btnAddSupplier.setToolTipText("Add New Supplier");
+        JPanel supPanel = new JPanel(new BorderLayout());
+        supPanel.add(cmbSupplier, BorderLayout.CENTER);
+        supPanel.add(btnAddSupplier, BorderLayout.EAST);
+        form.add(supPanel);
+
+        // Row 3
+        form.add(new JLabel("Unit:"));
+        txtUnit = new JTextField();
+        form.add(txtUnit);
+
+        form.add(new JLabel("Price (PHP):"));
+        txtPrice = new JTextField();
+        form.add(txtPrice);
+
+        // Row 4
+        form.add(new JLabel("Quantity:"));
+        txtQty = new JTextField();
+        form.add(txtQty);
+
+        form.add(new JLabel("Date Added:"));
+        lblDate = new JLabel(LocalDate.now().toString());
+        form.add(lblDate);
+
+        // Row 5 - Buttons
+        JButton btnAdd = new JButton("Add Item");
+        JButton btnUpdate = new JButton("Update Item");
+        JButton btnDelete = new JButton("Delete Item");
+        form.add(btnAdd);
+        form.add(btnUpdate);
         form.add(btnDelete);
 
-        add(form, BorderLayout.SOUTH); // Add form to bottom
+        add(form, BorderLayout.SOUTH);
 
-        // Button actions
-        /**btnLogin.addActionListener(new ActionListener() {
-    @Override
-    public void actionPerformed(ActionEvent e) {
-        login(); // call the login method
-    }
-}); 
+        // ===== Load Dropdowns =====
+        loadDropdowns();
 
-So e -> is just a shorter, cleaner way of writing an
- anonymous method that handles the button click
- 
- e -> login()
-This is a lambda expression.
-e represents the event object (ActionEvent) automatically passed when the button is clicked.
--> means “maps to” or “do the following with this event”.
-login() is the method we want to call when the button is clicked.*/
-        btnAdd.addActionListener(e -> {
-          
-            dao.addProduct(new Product(0, txtName.getText(),
-                    Double.parseDouble(txtPrice.getText()),
-                    Integer.parseInt(txtQty.getText()))); // Add new product
-            refresh(); // Refresh table
-        });
+        // ===== Button Actions =====
+        btnAddCategory.addActionListener(e -> addNewCategory());
+        
+        btnAddBrand.addActionListener(e -> addNewBrand());
+        btnAddSupplier.addActionListener(e -> addNewSupplier());
 
-        btnUpdate.addActionListener(e -> {
-            int row = table.getSelectedRow(); // Get selected row
-            if (row >= 0) { // If a row is selected
-                int id = (int) model.getValueAt(row, 0); // Get ID
-                dao.updateProduct(new Product(id,
-                        txtName.getText(),
-                        Double.parseDouble(txtPrice.getText()),
-                        Integer.parseInt(txtQty.getText()))); // Update product
-                refresh(); // Refresh table
-            }
-        });
+        btnAdd.addActionListener(e -> addProduct());
+        btnUpdate.addActionListener(e -> updateProduct());
+        btnDelete.addActionListener(e -> deleteProduct());
 
-        btnDelete.addActionListener(e -> {
-            int row = table.getSelectedRow(); // Selected row
-            if (row >= 0) {
-                int id = (int) model.getValueAt(row, 0); // Get ID
-                dao.deleteProduct(id); // Delete product
-                refresh(); // Refresh table
-            }
-        });
-
-        // Table row click populates form fields
+        // ===== Table Click =====
         table.addMouseListener(new MouseAdapter() {
             public void mouseClicked(MouseEvent e) {
                 int row = table.getSelectedRow();
-                txtName.setText(model.getValueAt(row, 1).toString());
-                txtPrice.setText(model.getValueAt(row, 2).toString());
-                txtQty.setText(model.getValueAt(row, 3).toString());
+                if (row >= 0) {
+                    txtName.setText(model.getValueAt(row, 1).toString());
+                    cmbCategory.setSelectedItem(model.getValueAt(row, 2));
+                    cmbBrand.setSelectedItem(model.getValueAt(row, 3));
+                    cmbSupplier.setSelectedItem(model.getValueAt(row, 4));
+                    txtUnit.setText(model.getValueAt(row, 5).toString());
+                    txtPrice.setText(model.getValueAt(row, 6).toString().replace("PHP ", ""));
+                    txtQty.setText(model.getValueAt(row, 7).toString());
+                    lblDate.setText(model.getValueAt(row, 8).toString());
+                }
             }
         });
 
-        setVisible(true); // Show window
+        setVisible(true);
     }
 
-    // Load products from DB into table
+    // ===== Load Products =====
     private void loadProducts() {
-        model.setRowCount(0); // Clear table
-        List<Product> products = dao.getAllProducts(); // Get products from DAO
-        for (Product p : products)
-            model.addRow(new Object[]{p.getId(), p.getName(), p.getPrice(), p.getQuantity()}); // Add row
+        model.setRowCount(0);
+        List<Product> products = productDAO.getAllProducts();
+        NumberFormat currency = NumberFormat.getCurrencyInstance(new Locale("en", "PH"));
+
+        for (Product p : products) {
+            Category cat = categoryDAO.getCategoryById(p.getCategoryId());
+            Brand brand = brandDAO.getBrandById(p.getBrandId());
+            Supplier sup = supplierDAO.getSupplierById(p.getSupplierId());
+
+            model.addRow(new Object[]{
+                    p.getId(),
+                    p.getName(),
+                    cat,
+                    brand,
+                    sup,
+                    p.getUnit(),
+                    currency.format(p.getPrice()),
+                    p.getQuantity(),
+                    p.getDateAdded()
+            });
+        }
     }
 
-    // Refresh table and clear form fields
-    private void refresh() {
-        loadProducts();
-        txtName.setText("");
-        txtPrice.setText("");
-        txtQty.setText("");
+    // ===== Load Dropdowns =====
+    private void loadDropdowns() {
+        cmbCategory.removeAllItems();
+        for (Category c : categoryDAO.getAllCategories()) cmbCategory.addItem(c);
+
+        cmbBrand.removeAllItems();
+        for (Brand b : brandDAO.getAllBrands()) cmbBrand.addItem(b);
+
+        cmbSupplier.removeAllItems();
+        for (Supplier s : supplierDAO.getAllSuppliers()) cmbSupplier.addItem(s);
+    }
+
+    // ===== Add Product =====
+    private void addProduct() {
+        try {
+            Product p = new Product();
+            p.setName(txtName.getText());
+            p.setCategoryId(((Category)cmbCategory.getSelectedItem()).getId());
+            p.setBrandId(((Brand)cmbBrand.getSelectedItem()).getId());
+            p.setSupplierId(((Supplier)cmbSupplier.getSelectedItem()).getId());
+            p.setUnit(txtUnit.getText());
+            p.setPrice(Double.parseDouble(txtPrice.getText()));
+            p.setQuantity(Integer.parseInt(txtQty.getText()));
+            p.setDateAdded(LocalDate.now());
+
+            if(productDAO.addProduct(p)) {
+                JOptionPane.showMessageDialog(this, "Product added!");
+                loadProducts();
+            }
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage());
+        }
+    }
+
+    // ===== Update Product =====
+    private void updateProduct() {
+        int row = table.getSelectedRow();
+        if(row >= 0) {
+            try {
+                Product p = new Product();
+                p.setId((int) model.getValueAt(row, 0));
+                p.setName(txtName.getText());
+                p.setCategoryId(((Category)cmbCategory.getSelectedItem()).getId());
+                p.setBrandId(((Brand)cmbBrand.getSelectedItem()).getId());
+                p.setSupplierId(((Supplier)cmbSupplier.getSelectedItem()).getId());
+                p.setUnit(txtUnit.getText());
+                p.setPrice(Double.parseDouble(txtPrice.getText()));
+                p.setQuantity(Integer.parseInt(txtQty.getText()));
+                p.setDateAdded(LocalDate.parse(lblDate.getText()));
+
+                if(productDAO.updateProduct(p)) {
+                    JOptionPane.showMessageDialog(this, "Product updated!");
+                    loadProducts();
+                }
+            } catch (Exception ex) {
+                JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage());
+            }
+        }
+    }
+
+    // ===== Delete Product =====
+    private void deleteProduct() {
+        int row = table.getSelectedRow();
+        if(row >= 0) {
+            int id = (int) model.getValueAt(row, 0);
+            if(productDAO.deleteProduct(id)) {
+                JOptionPane.showMessageDialog(this, "Product deleted!");
+                loadProducts();
+            }
+        }
+    }
+
+    // ===== Add New Category / Brand / Supplier =====
+    private void addNewCategory() {
+        String name = JOptionPane.showInputDialog(this, "Enter new category:");
+        if(name != null && !name.isBlank()) {
+            if(categoryDAO.addCategory(new Category(0, name))) {
+                JOptionPane.showMessageDialog(this, "Category added!");
+                loadDropdowns();
+            }
+        }
+    }
+
+    private void addNewBrand() {
+        String name = JOptionPane.showInputDialog(this, "Enter new brand:");
+        if(name != null && !name.isBlank()) {
+            if(brandDAO.addBrand(new Brand(0, name))) {
+                JOptionPane.showMessageDialog(this, "Brand added!");
+                loadDropdowns();
+            }
+        }
+    }
+
+    private void addNewSupplier() {
+        String name = JOptionPane.showInputDialog(this, "Enter new supplier:");
+        if(name != null && !name.isBlank()) {
+            if(supplierDAO.addSupplier(new Supplier(0, name))) {
+                JOptionPane.showMessageDialog(this, "Supplier added!");
+                loadDropdowns();
+            }
+        }
     }
 }

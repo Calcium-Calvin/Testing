@@ -7,3 +7,13 @@ public class Main { // Main class, program entry point
         new LoginFrame(); // Creates and shows the login window. Constructor runs automatically
     }
 }
+
+/**
+ * src/
+│
+├── dao/       → handles database operations (Data Access)
+├── db/        → handles the database connection setup
+├── model/     → defines data objects or entities (like Product, user, order, real world)
+└── ui/        → handles user interface (the visual part, like forms & buttons)
+ * 
+ */
