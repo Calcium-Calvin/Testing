@@ -101,9 +101,9 @@ public class ProductFrame extends JFrame {
         form.add(lblDate);
 
         // Row 5 - Buttons
-        JButton btnAdd = new JButton("Add Item");
-        JButton btnUpdate = new JButton("Update Item");
-        JButton btnDelete = new JButton("Delete Item");
+        JButton btnAdd = new JButton("Add");
+        JButton btnUpdate = new JButton("Update");
+        JButton btnDelete = new JButton("Delete");
         form.add(btnAdd);
         form.add(btnUpdate);
         form.add(btnDelete);
