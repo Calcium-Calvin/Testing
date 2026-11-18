@@ -37,4 +37,28 @@ public class BrandDAO {
             return ps.executeUpdate() > 0;
         } catch (SQLException e) { e.printStackTrace(); return false; }
     }
+    
+    public List<Brand> searchBrands(String keyword) {
+    List<Brand> list = new ArrayList<>();
+
+    String sql = "SELECT * FROM brands WHERE name LIKE ?";
+
+    try (Connection conn = DatabaseConnection.getConnection();
+         PreparedStatement ps = conn.prepareStatement(sql)) {
+
+        ps.setString(1, "%" + keyword.trim() + "%");
+
+        try (ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                list.add(new Brand(rs.getInt("id"), rs.getString("name")));
+            }
+        }
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+
+    return list;
+}
+
 }

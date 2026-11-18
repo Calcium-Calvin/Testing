@@ -37,4 +37,28 @@ public class CategoryDAO {
             return ps.executeUpdate() > 0;
         } catch (SQLException e) { e.printStackTrace(); return false; }
     }
+
+    public List<Category> searchCategories(String keyword) {
+    List<Category> list = new ArrayList<>();
+
+    String sql = "SELECT * FROM categories WHERE name LIKE ?";
+
+    try (Connection conn = DatabaseConnection.getConnection();
+         PreparedStatement ps = conn.prepareStatement(sql)) {
+
+        ps.setString(1, "%" + keyword.trim() + "%");
+
+        try (ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                list.add(new Category(rs.getInt("id"), rs.getString("name")));
+            }
+        }
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+
+    return list;
+}
+
 }
