@@ -17,7 +17,7 @@ public class LoginFrame extends JFrame {
     public LoginFrame() {
 
         setTitle("E-Commerce System - Login");
-        setSize(420, 380);
+        setSize(440, 400);
 
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
