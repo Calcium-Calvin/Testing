@@ -4,7 +4,6 @@ import src.model.Product;
 import src.db.DatabaseConnection;
  
 import java.sql.*;
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
  

@@ -177,15 +177,15 @@ private void loadProducts() {
  
 private void displayProducts(List<Product> products) {
     model.setRowCount(0);
- 
+
     NumberFormat currency =
-        NumberFormat.getCurrencyInstance(new Locale("en", "PH"));
- 
+        NumberFormat.getCurrencyInstance(Locale.forLanguageTag("en-PH"));
+
     for (Product p : products) {
         Category cat = categoryDAO.getCategoryById(p.getCategoryId());
         Brand brand = brandDAO.getBrandById(p.getBrandId());
         Supplier sup = supplierDAO.getSupplierById(p.getSupplierId());
- 
+
         model.addRow(new Object[]{
             p.getId(),
             p.getName(),
