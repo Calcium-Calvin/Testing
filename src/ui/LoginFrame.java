@@ -14,12 +14,16 @@ import java.sql.*;
 public class LoginFrame extends JFrame {
 
     // Same colors as ProductFrame
-    private final Color NAVY = new Color(24, 39, 69);
-    private final Color BLUE = new Color(49, 112, 220);
-    private final Color WHITE = Color.WHITE;
-    private final Color DARK_TEXT = new Color(39, 50, 70);
-    private final Color GRAY_TEXT = new Color(125, 137, 155);
-    private final Color BORDER = new Color(225, 231, 239);
+    private final Color HEADER_BG = new Color(13, 17, 26);          // header
+    private final Color ACCENT = new Color(109, 74, 214);        // accent
+    private final Color CARD = new Color(27, 33, 48);
+    private final Color INPUT_BG = new Color(20, 25, 37);
+    private final Color SELECTION = new Color(55, 48, 92);
+    private final Color ACCENT_LIGHT = new Color(185, 165, 250);
+    private final Color WHITE = Color.WHITE;                   // text on color
+    private final Color MAIN_TEXT = new Color(230, 234, 242);  // main text
+    private final Color GRAY_TEXT = new Color(150, 161, 182);  // secondary text
+    private final Color BORDER = new Color(50, 60, 82);
 
     private JTextField txtUser;
     private JPasswordField txtPass;
@@ -53,7 +57,7 @@ public class LoginFrame extends JFrame {
 
         JPanel header = new JPanel();
         header.setLayout(new BoxLayout(header, BoxLayout.Y_AXIS));
-        header.setBackground(NAVY);
+        header.setBackground(HEADER_BG);
         header.setBorder(new EmptyBorder(24, 40, 24, 40));
 
         JLabel lblLogo = new JLabel("SHOP");
@@ -68,7 +72,7 @@ public class LoginFrame extends JFrame {
                 new Font("Arial", Font.BOLD, 13)
         );
 
-        lblTitle.setForeground(new Color(130, 175, 255));
+        lblTitle.setForeground(ACCENT_LIGHT);
 
         lblTitle.setAlignmentX(
                 Component.CENTER_ALIGNMENT
@@ -81,7 +85,7 @@ public class LoginFrame extends JFrame {
         JPanel panel = new JPanel();
 
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
-        panel.setBackground(WHITE);
+        panel.setBackground(CARD);
         panel.setBorder(
                 new EmptyBorder(24, 50, 28, 50)
         );
@@ -97,7 +101,7 @@ public class LoginFrame extends JFrame {
                 new Font("Arial", Font.BOLD, 18)
         );
 
-        lblSubtitle.setForeground(DARK_TEXT);
+        lblSubtitle.setForeground(MAIN_TEXT);
 
         lblSubtitle.setAlignmentX(
                 Component.CENTER_ALIGNMENT
@@ -124,8 +128,8 @@ public class LoginFrame extends JFrame {
                 new Font("Arial", Font.PLAIN, 13)
         );
 
-        chkShowPassword.setBackground(WHITE);
-        chkShowPassword.setForeground(DARK_TEXT);
+        chkShowPassword.setBackground(CARD);
+        chkShowPassword.setForeground(MAIN_TEXT);
         chkShowPassword.setFocusPainted(false);
 
         chkShowPassword.setAlignmentX(
@@ -244,7 +248,11 @@ public class LoginFrame extends JFrame {
     private void styleTextField(JTextField field) {
 
         field.setFont(new Font("Arial", Font.PLAIN, 15));
-        field.setForeground(DARK_TEXT);
+        field.setBackground(INPUT_BG);
+        field.setForeground(MAIN_TEXT);
+        field.setCaretColor(MAIN_TEXT);
+        field.setSelectionColor(SELECTION);
+        field.setSelectedTextColor(MAIN_TEXT);
         field.setPreferredSize(new Dimension(300, 38));
         field.setBorder(
                 BorderFactory.createCompoundBorder(
@@ -261,7 +269,7 @@ public class LoginFrame extends JFrame {
         label.setForeground(GRAY_TEXT);
 
         JPanel fieldPanel = new JPanel(new BorderLayout(0, 5));
-        fieldPanel.setBackground(WHITE);
+        fieldPanel.setBackground(CARD);
         fieldPanel.setAlignmentX(Component.CENTER_ALIGNMENT);
         fieldPanel.add(label, BorderLayout.NORTH);
         fieldPanel.add(field, BorderLayout.CENTER);
@@ -278,7 +286,7 @@ public class LoginFrame extends JFrame {
     private void styleLoginButton(JButton button) {
 
         button.setFont(new Font("Arial", Font.BOLD, 14));
-        button.setBackground(BLUE);
+        button.setBackground(ACCENT);
         button.setForeground(WHITE);
         button.setOpaque(true);
         button.setBorderPainted(false);
@@ -300,12 +308,12 @@ public class LoginFrame extends JFrame {
 
                     @Override
                     public void mouseEntered(MouseEvent e) {
-                        button.setBackground(BLUE.darker());
+                        button.setBackground(ACCENT.darker());
                     }
 
                     @Override
                     public void mouseExited(MouseEvent e) {
-                        button.setBackground(BLUE);
+                        button.setBackground(ACCENT);
                     }
                 }
         );
@@ -443,6 +451,8 @@ public class LoginFrame extends JFrame {
     // =====================================================
 
     public static void main(String[] args) {
+
+        DarkTheme.apply();
 
         SwingUtilities.invokeLater(
                 () -> new LoginFrame()

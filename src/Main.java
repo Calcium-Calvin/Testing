@@ -1,11 +1,14 @@
 package src; // Package declaration — tells Java this class is in the 'src' folder
 
+import src.ui.DarkTheme; // Dark colors for popups, scrollbars and tooltips
 import src.ui.LoginFrame; // Import LoginFrame class from the UI package
 
 import javax.swing.SwingUtilities; // Runs UI code on Swing's UI thread
 
 public class Main { // Main class, program entry point
     public static void main(String[] args) { // Main method, JVM starts here
+        DarkTheme.apply(); // Must run before any window is created
+
         // Creates and shows the login window on Swing's UI thread. Constructor runs automatically
         SwingUtilities.invokeLater(() -> new LoginFrame());
     }

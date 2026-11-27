@@ -30,16 +30,24 @@ public class ProductFrame extends JFrame {
     // COLORS
     // =====================================================
 
-    private final Color NAVY = new Color(24, 39, 69);
-    private final Color BLUE = new Color(49, 112, 220);
-    private final Color LIGHT_BG = new Color(244, 247, 251);
-    private final Color WHITE = Color.WHITE;
-    private final Color DARK_TEXT = new Color(39, 50, 70);
-    private final Color GRAY_TEXT = new Color(125, 137, 155);
-    private final Color BORDER = new Color(225, 231, 239);
+    private final Color SIDEBAR_BG = new Color(13, 17, 26);          // sidebar
+    private final Color ACCENT = new Color(109, 74, 214);        // accent
+    private final Color PAGE_BG = new Color(18, 22, 32);      // page
+    private final Color CARD = new Color(27, 33, 48);
+    private final Color INPUT_BG = new Color(20, 25, 37);
+    private final Color TABLE_HEADER = new Color(36, 44, 64);
+    private final Color ROW_ALT = new Color(32, 39, 56);
+    private final Color SELECTION = new Color(55, 48, 92);
+    private final Color NEUTRAL = new Color(44, 53, 74);
+    private final Color ACCENT_LIGHT = new Color(185, 165, 250);
+    private final Color WHITE = Color.WHITE;                   // text on color
+    private final Color MAIN_TEXT = new Color(230, 234, 242);  // main text
+    private final Color GRAY_TEXT = new Color(150, 161, 182);  // secondary text
+    private final Color BORDER = new Color(50, 60, 82);
     private final Color GREEN = new Color(35, 155, 105);
     private final Color RED = new Color(220, 75, 75);
-    private final Color DISABLED_BG = new Color(228, 232, 238);
+    private final Color LOW_STOCK = new Color(255, 115, 115);
+    private final Color DISABLED_BG = new Color(35, 41, 56);
 
     // Quantities at or below this number are highlighted
     private static final int LOW_STOCK_LIMIT = 5;
@@ -121,14 +129,14 @@ public class ProductFrame extends JFrame {
     private JPanel createMainPanel() {
 
         JPanel root = new JPanel(new BorderLayout());
-        root.setBackground(LIGHT_BG);
+        root.setBackground(PAGE_BG);
 
         // Sidebar
         root.add(createSidebar(), BorderLayout.WEST);
 
         // Main content
         JPanel mainContent = new JPanel(new BorderLayout(0, 10));
-        mainContent.setBackground(LIGHT_BG);
+        mainContent.setBackground(PAGE_BG);
         mainContent.setBorder(
                 new EmptyBorder(14, 20, 14, 20)
         );
@@ -151,7 +159,7 @@ public class ProductFrame extends JFrame {
         sidebar.setLayout(new BoxLayout(sidebar, BoxLayout.Y_AXIS));
 
         sidebar.setPreferredSize(new Dimension(220, 0));
-        sidebar.setBackground(NAVY);
+        sidebar.setBackground(SIDEBAR_BG);
         sidebar.setBorder(
                 new EmptyBorder(30, 18, 25, 18)
         );
@@ -164,7 +172,7 @@ public class ProductFrame extends JFrame {
 
         JLabel lblSystem = new JLabel("E-COMMERCE SYSTEM");
         lblSystem.setFont(new Font("Arial", Font.BOLD, 10));
-        lblSystem.setForeground(new Color(130, 175, 255));
+        lblSystem.setForeground(ACCENT_LIGHT);
         lblSystem.setAlignmentX(Component.LEFT_ALIGNMENT);
 
         sidebar.add(lblLogo);
@@ -187,7 +195,7 @@ public class ProductFrame extends JFrame {
         lblProducts.setFont(new Font("Arial", Font.BOLD, 14));
         lblProducts.setForeground(Color.WHITE);
         lblProducts.setOpaque(true);
-        lblProducts.setBackground(new Color(49, 112, 220));
+        lblProducts.setBackground(ACCENT);
         lblProducts.setBorder(
                 new EmptyBorder(13, 18, 13, 10)
         );
@@ -230,7 +238,7 @@ public class ProductFrame extends JFrame {
 
         JSeparator separator = new JSeparator();
         separator.setForeground(new Color(65, 80, 110));
-        separator.setBackground(NAVY);
+        separator.setBackground(SIDEBAR_BG);
         separator.setMaximumSize(
                 new Dimension(Integer.MAX_VALUE, 1)
         );
@@ -255,14 +263,14 @@ public class ProductFrame extends JFrame {
     private JPanel createHeader() {
 
         JPanel header = new JPanel(new BorderLayout(0, 10));
-        header.setBackground(LIGHT_BG);
+        header.setBackground(PAGE_BG);
 
         // Title section
         JPanel titlePanel = new JPanel();
         titlePanel.setLayout(
                 new BoxLayout(titlePanel, BoxLayout.Y_AXIS)
         );
-        titlePanel.setBackground(LIGHT_BG);
+        titlePanel.setBackground(PAGE_BG);
 
         JLabel lblTitle = new JLabel("Product Management");
 
@@ -270,7 +278,7 @@ public class ProductFrame extends JFrame {
                 new Font("Arial", Font.BOLD, 23)
         );
 
-        lblTitle.setForeground(DARK_TEXT);
+        lblTitle.setForeground(MAIN_TEXT);
 
         JLabel lblSubtitle = new JLabel(
                 "Manage your inventory and product information."
@@ -298,11 +306,11 @@ public class ProductFrame extends JFrame {
         lblDateToday.setForeground(GRAY_TEXT);
 
         JPanel datePanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-        datePanel.setBackground(LIGHT_BG);
+        datePanel.setBackground(PAGE_BG);
         datePanel.add(lblDateToday);
 
         JPanel heading = new JPanel(new BorderLayout());
-        heading.setBackground(LIGHT_BG);
+        heading.setBackground(PAGE_BG);
         heading.add(titlePanel, BorderLayout.WEST);
         heading.add(datePanel, BorderLayout.EAST);
 
@@ -311,7 +319,7 @@ public class ProductFrame extends JFrame {
                 new GridLayout(1, 3, 14, 0)
         );
 
-        cards.setBackground(LIGHT_BG);
+        cards.setBackground(PAGE_BG);
 
         lblProductCount = createMetricLabel();
         lblTotalQuantity = createMetricLabel();
@@ -355,7 +363,7 @@ public class ProductFrame extends JFrame {
                 new Font("Arial", Font.BOLD, 20)
         );
 
-        label.setForeground(DARK_TEXT);
+        label.setForeground(MAIN_TEXT);
 
         return label;
     }
@@ -371,7 +379,7 @@ public class ProductFrame extends JFrame {
                 new BoxLayout(card, BoxLayout.Y_AXIS)
         );
 
-        card.setBackground(WHITE);
+        card.setBackground(CARD);
 
         card.setBorder(
                 BorderFactory.createCompoundBorder(
@@ -405,7 +413,7 @@ public class ProductFrame extends JFrame {
     private JPanel createWorkspace() {
 
         JPanel workspace = new JPanel(new BorderLayout(0, 10));
-        workspace.setBackground(LIGHT_BG);
+        workspace.setBackground(PAGE_BG);
 
         workspace.add(createTablePanel(), BorderLayout.CENTER);
         workspace.add(createFormPanel(), BorderLayout.SOUTH);
@@ -420,7 +428,7 @@ public class ProductFrame extends JFrame {
     private JPanel createTablePanel() {
 
         JPanel panel = new JPanel(new BorderLayout(0, 8));
-        panel.setBackground(WHITE);
+        panel.setBackground(CARD);
 
         panel.setBorder(
                 BorderFactory.createCompoundBorder(
@@ -479,10 +487,10 @@ public class ProductFrame extends JFrame {
                 if (!isRowSelected(row)) {
 
                     if (row % 2 == 0) {
-                        component.setBackground(WHITE);
+                        component.setBackground(CARD);
                     } else {
                         component.setBackground(
-                                new Color(247, 249, 252)
+                                ROW_ALT
                         );
                     }
                 }
@@ -518,12 +526,13 @@ public class ProductFrame extends JFrame {
 
         table.setFont(new Font("Arial", Font.PLAIN, 12));
         table.setRowHeight(32);
-        table.setForeground(DARK_TEXT);
+        table.setBackground(CARD);
+        table.setForeground(MAIN_TEXT);
         table.setSelectionBackground(
-                new Color(220, 234, 255)
+                SELECTION
         );
-        table.setSelectionForeground(DARK_TEXT);
-        table.setGridColor(new Color(238, 241, 246));
+        table.setSelectionForeground(MAIN_TEXT);
+        table.setGridColor(BORDER);
         table.setShowVerticalLines(false);
         table.setShowHorizontalLines(true);
         table.setIntercellSpacing(new Dimension(0, 1));
@@ -541,7 +550,7 @@ public class ProductFrame extends JFrame {
                 new Font("Arial", Font.BOLD, 11)
         );
 
-        table.getTableHeader().setBackground(NAVY);
+        table.getTableHeader().setBackground(TABLE_HEADER);
         table.getTableHeader().setForeground(WHITE);
         table.getTableHeader().setPreferredSize(
                 new Dimension(0, 34)
@@ -575,10 +584,10 @@ public class ProductFrame extends JFrame {
 
         // Search section
         JPanel topPanel = new JPanel(new BorderLayout(10, 8));
-        topPanel.setBackground(WHITE);
+        topPanel.setBackground(CARD);
 
         JPanel titlePanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
-        titlePanel.setBackground(WHITE);
+        titlePanel.setBackground(CARD);
 
         JLabel lblTableTitle = new JLabel("Product Inventory");
 
@@ -586,7 +595,7 @@ public class ProductFrame extends JFrame {
                 new Font("Arial", Font.BOLD, 16)
         );
 
-        lblTableTitle.setForeground(DARK_TEXT);
+        lblTableTitle.setForeground(MAIN_TEXT);
 
         lblTableCount = new JLabel("0 products");
 
@@ -605,7 +614,7 @@ public class ProductFrame extends JFrame {
                 new FlowLayout(FlowLayout.RIGHT, 7, 0)
         );
 
-        searchPanel.setBackground(WHITE);
+        searchPanel.setBackground(CARD);
 
         // Text field that shows a hint while it is empty
         txtSearch = new JTextField(17) {
@@ -641,6 +650,7 @@ public class ProductFrame extends JFrame {
         txtSearch.setFont(
                 new Font("Arial", Font.PLAIN, 12)
         );
+        styleInputColors(txtSearch);
 
         txtSearch.setPreferredSize(new Dimension(220, 34));
         txtSearch.setToolTipText(
@@ -656,14 +666,14 @@ public class ProductFrame extends JFrame {
 
         JButton btnSearch = createButton(
                 "Search",
-                BLUE,
+                ACCENT,
                 WHITE
         );
 
         JButton btnShowAll = createButton(
                 "Show All",
-                new Color(235, 239, 246),
-                DARK_TEXT
+                NEUTRAL,
+                MAIN_TEXT
         );
 
         searchPanel.add(txtSearch);
@@ -671,7 +681,7 @@ public class ProductFrame extends JFrame {
         searchPanel.add(btnShowAll);
 
         JPanel searchAndTitle = new JPanel(new BorderLayout());
-        searchAndTitle.setBackground(WHITE);
+        searchAndTitle.setBackground(CARD);
         searchAndTitle.add(titlePanel, BorderLayout.WEST);
         searchAndTitle.add(searchPanel, BorderLayout.EAST);
 
@@ -683,11 +693,11 @@ public class ProductFrame extends JFrame {
                 new LineBorder(BORDER, 1)
         );
 
-        scrollPane.getViewport().setBackground(WHITE);
+        scrollPane.getViewport().setBackground(CARD);
 
         // Fill the corner above the vertical scrollbar
         JPanel corner = new JPanel();
-        corner.setBackground(NAVY);
+        corner.setBackground(TABLE_HEADER);
         scrollPane.setCorner(
                 ScrollPaneConstants.UPPER_RIGHT_CORNER,
                 corner
@@ -782,7 +792,7 @@ public class ProductFrame extends JFrame {
                 int modelColumn =
                         table.convertColumnIndexToModel(column);
 
-                setBackground(NAVY);
+                setBackground(TABLE_HEADER);
                 setForeground(WHITE);
                 setFont(new Font("Arial", Font.BOLD, 11));
                 setHorizontalAlignment(columnAlignment(modelColumn));
@@ -875,7 +885,7 @@ public class ProductFrame extends JFrame {
 
                 setHorizontalAlignment(columnAlignment(modelColumn));
                 setBorder(new EmptyBorder(0, 10, 0, 10));
-                setForeground(DARK_TEXT);
+                setForeground(MAIN_TEXT);
                 setFont(table.getFont());
                 setToolTipText(null);
 
@@ -896,7 +906,7 @@ public class ProductFrame extends JFrame {
                         && value instanceof Integer
                         && (Integer) value <= LOW_STOCK_LIMIT) {
 
-                    setForeground(RED);
+                    setForeground(LOW_STOCK);
                     setFont(table.getFont().deriveFont(Font.BOLD));
                     setToolTipText("Low stock");
                 }
@@ -913,7 +923,7 @@ public class ProductFrame extends JFrame {
     private JPanel createFormPanel() {
 
         JPanel formPanel = new JPanel(new BorderLayout(0, 8));
-        formPanel.setBackground(WHITE);
+        formPanel.setBackground(CARD);
 
         formPanel.setBorder(
                 BorderFactory.createCompoundBorder(
@@ -929,7 +939,7 @@ public class ProductFrame extends JFrame {
                 new Font("Arial", Font.BOLD, 16)
         );
 
-        lblFormTitle.setForeground(DARK_TEXT);
+        lblFormTitle.setForeground(MAIN_TEXT);
 
         // Create fields
         txtName = createTextField();
@@ -951,10 +961,10 @@ public class ProductFrame extends JFrame {
                 new Font("Arial", Font.PLAIN, 13)
         );
 
-        lblDate.setForeground(DARK_TEXT);
+        lblDate.setForeground(MAIN_TEXT);
         lblDate.setOpaque(true);
         lblDate.setBackground(
-                new Color(246, 248, 251)
+                INPUT_BG
         );
 
         lblDate.setBorder(
@@ -969,20 +979,20 @@ public class ProductFrame extends JFrame {
         // Add buttons beside dropdowns
         JButton btnAddCategory = createButton(
                 "+",
-                new Color(235, 241, 251),
-                BLUE
+                NEUTRAL,
+                ACCENT_LIGHT
         );
 
         JButton btnAddBrand = createButton(
                 "+",
-                new Color(235, 241, 251),
-                BLUE
+                NEUTRAL,
+                ACCENT_LIGHT
         );
 
         JButton btnAddSupplier = createButton(
                 "+",
-                new Color(235, 241, 251),
-                BLUE
+                NEUTRAL,
+                ACCENT_LIGHT
         );
 
         btnAddCategory.setToolTipText("Add Category");
@@ -994,7 +1004,7 @@ public class ProductFrame extends JFrame {
                 new GridLayout(2, 4, 14, 8)
         );
 
-        grid.setBackground(WHITE);
+        grid.setBackground(CARD);
 
         grid.add(createField("PRODUCT NAME", txtName));
 
@@ -1030,7 +1040,7 @@ public class ProductFrame extends JFrame {
         // CRUD buttons
         JButton btnAdd = createButton(
                 "+  Add Product",
-                BLUE,
+                ACCENT,
                 WHITE
         );
 
@@ -1048,8 +1058,8 @@ public class ProductFrame extends JFrame {
 
         JButton btnClear = createButton(
                 "Clear Form",
-                new Color(235, 239, 246),
-                DARK_TEXT
+                NEUTRAL,
+                MAIN_TEXT
         );
 
         // Enabled only when a product is selected
@@ -1061,7 +1071,7 @@ public class ProductFrame extends JFrame {
                 new FlowLayout(FlowLayout.RIGHT, 9, 0)
         );
 
-        buttonPanel.setBackground(WHITE);
+        buttonPanel.setBackground(CARD);
 
         buttonPanel.add(btnClear);
         buttonPanel.add(btnDelete);
@@ -1070,7 +1080,7 @@ public class ProductFrame extends JFrame {
 
         // Main form header
         JPanel heading = new JPanel(new BorderLayout());
-        heading.setBackground(WHITE);
+        heading.setBackground(CARD);
         heading.add(lblFormTitle, BorderLayout.WEST);
         heading.add(buttonPanel, BorderLayout.EAST);
 
@@ -1112,7 +1122,7 @@ public class ProductFrame extends JFrame {
                 new BoxLayout(fieldPanel, BoxLayout.Y_AXIS)
         );
 
-        fieldPanel.setBackground(WHITE);
+        fieldPanel.setBackground(CARD);
 
         JLabel label = new JLabel(title);
 
@@ -1159,7 +1169,7 @@ public class ProductFrame extends JFrame {
                 new BoxLayout(fieldPanel, BoxLayout.Y_AXIS)
         );
 
-        fieldPanel.setBackground(WHITE);
+        fieldPanel.setBackground(CARD);
 
         JLabel label = new JLabel(title);
 
@@ -1171,7 +1181,7 @@ public class ProductFrame extends JFrame {
         label.setAlignmentX(Component.LEFT_ALIGNMENT);
 
         JPanel comboPanel = new JPanel(new BorderLayout(5, 0));
-        comboPanel.setBackground(WHITE);
+        comboPanel.setBackground(CARD);
         // Same alignment as the label, so the label stays on the left
         comboPanel.setAlignmentX(Component.LEFT_ALIGNMENT);
 
@@ -1201,7 +1211,7 @@ public class ProductFrame extends JFrame {
                 new Font("Arial", Font.PLAIN, 13)
         );
 
-        field.setForeground(DARK_TEXT);
+        styleInputColors(field);
 
         field.setPreferredSize(
                 new Dimension(150, 34)
@@ -1215,6 +1225,16 @@ public class ProductFrame extends JFrame {
         );
 
         return field;
+    }
+
+    // Dark background, light text, cursor and selection
+    private void styleInputColors(JTextField field) {
+
+        field.setBackground(INPUT_BG);
+        field.setForeground(MAIN_TEXT);
+        field.setCaretColor(MAIN_TEXT);
+        field.setSelectionColor(SELECTION);
+        field.setSelectedTextColor(MAIN_TEXT);
     }
 
     // =====================================================
@@ -1239,7 +1259,7 @@ public class ProductFrame extends JFrame {
                                 RenderingHints.KEY_ANTIALIASING,
                                 RenderingHints.VALUE_ANTIALIAS_ON
                         );
-                        g2.setColor(WHITE);
+                        g2.setColor(INPUT_BG);
                         g2.fillRect(0, 0, getWidth(), getHeight());
 
                         int x = getWidth() / 2;
@@ -1268,7 +1288,7 @@ public class ProductFrame extends JFrame {
                     boolean hasFocus
             ) {
 
-                g.setColor(WHITE);
+                g.setColor(INPUT_BG);
                 g.fillRect(
                         bounds.x, bounds.y,
                         bounds.width, bounds.height
@@ -1292,13 +1312,13 @@ public class ProductFrame extends JFrame {
                 );
 
                 setBorder(new EmptyBorder(4, 8, 4, 8));
-                setForeground(DARK_TEXT);
+                setForeground(MAIN_TEXT);
 
                 // index -1 is the closed dropdown itself
                 setBackground(
                         isSelected && index >= 0
-                                ? new Color(220, 234, 255)
-                                : WHITE
+                                ? SELECTION
+                                : INPUT_BG
                 );
 
                 return this;
@@ -1309,8 +1329,8 @@ public class ProductFrame extends JFrame {
                 new Font("Arial", Font.PLAIN, 12)
         );
 
-        combo.setBackground(WHITE);
-        combo.setForeground(DARK_TEXT);
+        combo.setBackground(INPUT_BG);
+        combo.setForeground(MAIN_TEXT);
         combo.setBorder(new LineBorder(BORDER, 1));
 
         combo.setPreferredSize(
