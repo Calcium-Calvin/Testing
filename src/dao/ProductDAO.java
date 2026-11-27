@@ -4,6 +4,7 @@ import src.model.Product;
 import src.db.DatabaseConnection;
  
 import java.sql.*;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
  
@@ -30,7 +31,7 @@ public class ProductDAO {
                 p.setUnit(rs.getString("unit"));
                 p.setPrice(rs.getDouble("price"));
                 p.setQuantity(rs.getInt("quantity"));
-                p.setDateAdded(rs.getDate("date_added").toLocalDate());
+                p.setDateAdded(toLocalDate(rs.getDate("date_added")));
  
                 list.add(p);
             }
@@ -57,7 +58,7 @@ public class ProductDAO {
             ps.setString(5, p.getUnit());
             ps.setDouble(6, p.getPrice());
             ps.setInt(7, p.getQuantity());
-            ps.setDate(8, Date.valueOf(p.getDateAdded()));
+            ps.setDate(8, toSqlDate(p.getDateAdded()));
  
             return ps.executeUpdate() > 0;
  
@@ -82,7 +83,7 @@ public class ProductDAO {
             ps.setString(5, p.getUnit());
             ps.setDouble(6, p.getPrice());
             ps.setInt(7, p.getQuantity());
-            ps.setDate(8, Date.valueOf(p.getDateAdded()));
+            ps.setDate(8, toSqlDate(p.getDateAdded()));
             ps.setInt(9, p.getId());
  
             return ps.executeUpdate() > 0;
@@ -128,7 +129,7 @@ public class ProductDAO {
                 p.setUnit(rs.getString("unit"));
                 p.setPrice(rs.getDouble("price"));
                 p.setQuantity(rs.getInt("quantity"));
-                p.setDateAdded(rs.getDate("date_added").toLocalDate());
+                p.setDateAdded(toLocalDate(rs.getDate("date_added")));
                 return p;
             }
  
@@ -182,4 +183,13 @@ public List<Product> searchProducts(String keyword) {
     return list;
 }
  
+    // ===== Date helpers (safe when the date is empty) =====
+    private LocalDate toLocalDate(Date date) {
+        return date != null ? date.toLocalDate() : null;
+    }
+
+    private Date toSqlDate(LocalDate date) {
+        return date != null ? Date.valueOf(date) : null;
+    }
+
 }

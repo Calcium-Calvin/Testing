@@ -4,10 +4,22 @@ package src.ui;
 import src.db.DatabaseConnection;
 
 import javax.swing.*;
+import javax.swing.border.EmptyBorder;
+import javax.swing.border.LineBorder;
 import java.awt.*;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.sql.*;
 
 public class LoginFrame extends JFrame {
+
+    // Same colors as ProductFrame
+    private final Color NAVY = new Color(24, 39, 69);
+    private final Color BLUE = new Color(49, 112, 220);
+    private final Color WHITE = Color.WHITE;
+    private final Color DARK_TEXT = new Color(39, 50, 70);
+    private final Color GRAY_TEXT = new Color(125, 137, 155);
+    private final Color BORDER = new Color(225, 231, 239);
 
     private JTextField txtUser;
     private JPasswordField txtPass;
@@ -17,13 +29,14 @@ public class LoginFrame extends JFrame {
     public LoginFrame() {
 
         setTitle("E-Commerce System - Login");
-        setSize(440, 400);
-
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setLocationRelativeTo(null);
         setResizable(false);
 
         createGUI();
+
+        // Size the window to fit its contents, then center it
+        pack();
+        setLocationRelativeTo(null);
 
         setVisible(true);
     }
@@ -34,28 +47,43 @@ public class LoginFrame extends JFrame {
 
     private void createGUI() {
 
-        JPanel panel = new JPanel();
-
-        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
-        panel.setBorder(
-                BorderFactory.createEmptyBorder(
-                        30, 50, 30, 50
-                )
-        );
-
         // =================================================
-        // TITLE
+        // BRAND HEADER
         // =================================================
+
+        JPanel header = new JPanel();
+        header.setLayout(new BoxLayout(header, BoxLayout.Y_AXIS));
+        header.setBackground(NAVY);
+        header.setBorder(new EmptyBorder(24, 40, 24, 40));
+
+        JLabel lblLogo = new JLabel("SHOP");
+        lblLogo.setFont(new Font("Arial", Font.BOLD, 30));
+        lblLogo.setForeground(WHITE);
+        lblLogo.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         JLabel lblTitle =
                 new JLabel("E-Commerce System");
 
         lblTitle.setFont(
-                new Font("Arial", Font.BOLD, 24)
+                new Font("Arial", Font.BOLD, 13)
         );
+
+        lblTitle.setForeground(new Color(130, 175, 255));
 
         lblTitle.setAlignmentX(
                 Component.CENTER_ALIGNMENT
+        );
+
+        header.add(lblLogo);
+        header.add(Box.createVerticalStrut(4));
+        header.add(lblTitle);
+
+        JPanel panel = new JPanel();
+
+        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
+        panel.setBackground(WHITE);
+        panel.setBorder(
+                new EmptyBorder(24, 50, 28, 50)
         );
 
         // =================================================
@@ -66,68 +94,24 @@ public class LoginFrame extends JFrame {
                 new JLabel("Login to your account");
 
         lblSubtitle.setFont(
-                new Font("Arial", Font.PLAIN, 14)
+                new Font("Arial", Font.BOLD, 18)
         );
+
+        lblSubtitle.setForeground(DARK_TEXT);
 
         lblSubtitle.setAlignmentX(
                 Component.CENTER_ALIGNMENT
         );
 
         // =================================================
-        // USERNAME
+        // USERNAME AND PASSWORD
         // =================================================
-
-        JLabel lblUser =
-                new JLabel("Username");
-
-        lblUser.setFont(
-                new Font("Arial", Font.BOLD, 14)
-        );
-
-        lblUser.setAlignmentX(
-                Component.CENTER_ALIGNMENT
-        );
 
         txtUser = new JTextField();
-
-        txtUser.setFont(
-                new Font("Arial", Font.PLAIN, 15)
-        );
-
-        txtUser.setMaximumSize(
-                new Dimension(
-                        Integer.MAX_VALUE,
-                        35
-                )
-        );
-
-        // =================================================
-        // PASSWORD
-        // =================================================
-
-        JLabel lblPass =
-                new JLabel("Password");
-
-        lblPass.setFont(
-                new Font("Arial", Font.BOLD, 14)
-        );
-
-        lblPass.setAlignmentX(
-                Component.CENTER_ALIGNMENT
-        );
+        styleTextField(txtUser);
 
         txtPass = new JPasswordField();
-
-        txtPass.setFont(
-                new Font("Arial", Font.PLAIN, 15)
-        );
-
-        txtPass.setMaximumSize(
-                new Dimension(
-                        Integer.MAX_VALUE,
-                        35
-                )
-        );
+        styleTextField(txtPass);
 
         // =================================================
         // SHOW PASSWORD
@@ -140,6 +124,10 @@ public class LoginFrame extends JFrame {
                 new Font("Arial", Font.PLAIN, 13)
         );
 
+        chkShowPassword.setBackground(WHITE);
+        chkShowPassword.setForeground(DARK_TEXT);
+        chkShowPassword.setFocusPainted(false);
+
         chkShowPassword.setAlignmentX(
                 Component.CENTER_ALIGNMENT
         );
@@ -151,17 +139,7 @@ public class LoginFrame extends JFrame {
         btnLogin =
                 new JButton("LOGIN");
 
-        btnLogin.setFont(
-                new Font("Arial", Font.BOLD, 14)
-        );
-
-        btnLogin.setAlignmentX(
-                Component.CENTER_ALIGNMENT
-        );
-
-        btnLogin.setPreferredSize(
-                new Dimension(150, 40)
-        );
+        styleLoginButton(btnLogin);
 
         // =================================================
         // REGISTER TEXT
@@ -182,46 +160,28 @@ public class LoginFrame extends JFrame {
         // ADD COMPONENTS
         // =================================================
 
-        panel.add(lblTitle);
-
-        panel.add(
-                Box.createVerticalStrut(50)
-        );
-
         panel.add(lblSubtitle);
 
         panel.add(
-                Box.createVerticalStrut(25)
+                Box.createVerticalStrut(20)
         );
 
-        panel.add(lblUser);
+        panel.add(createField("USERNAME", txtUser));
 
         panel.add(
-                Box.createVerticalStrut(5)
+                Box.createVerticalStrut(14)
         );
 
-        panel.add(txtUser);
+        panel.add(createField("PASSWORD", txtPass));
 
         panel.add(
-                Box.createVerticalStrut(15)
-        );
-
-        panel.add(lblPass);
-
-        panel.add(
-                Box.createVerticalStrut(5)
-        );
-
-        panel.add(txtPass);
-
-        panel.add(
-                Box.createVerticalStrut(5)
+                Box.createVerticalStrut(8)
         );
 
         panel.add(chkShowPassword);
 
         panel.add(
-                Box.createVerticalStrut(15)
+                Box.createVerticalStrut(16)
         );
 
         panel.add(btnLogin);
@@ -232,7 +192,8 @@ public class LoginFrame extends JFrame {
 
         panel.add(lblRegister);
 
-        add(panel);
+        add(header, BorderLayout.NORTH);
+        add(panel, BorderLayout.CENTER);
 
         // =================================================
         // EVENTS
@@ -242,9 +203,24 @@ public class LoginFrame extends JFrame {
                 e -> login()
         );
 
+        // Enter in the username field
+        txtUser.addActionListener(
+                e -> {
+
+                    if (txtPass.getPassword().length == 0) {
+                        txtPass.requestFocusInWindow();
+                    } else {
+                        login();
+                    }
+                }
+        );
+
         txtPass.addActionListener(
                 e -> login()
         );
+
+        // The look and feel's own masking character
+        char defaultEchoChar = txtPass.getEchoChar();
 
         chkShowPassword.addActionListener(
                 e -> {
@@ -255,7 +231,81 @@ public class LoginFrame extends JFrame {
 
                     } else {
 
-                        txtPass.setEchoChar('•');
+                        txtPass.setEchoChar(defaultEchoChar);
+                    }
+                }
+        );
+    }
+
+    // =====================================================
+    // STYLING HELPERS
+    // =====================================================
+
+    private void styleTextField(JTextField field) {
+
+        field.setFont(new Font("Arial", Font.PLAIN, 15));
+        field.setForeground(DARK_TEXT);
+        field.setPreferredSize(new Dimension(300, 38));
+        field.setBorder(
+                BorderFactory.createCompoundBorder(
+                        new LineBorder(BORDER, 1),
+                        new EmptyBorder(6, 10, 6, 10)
+                )
+        );
+    }
+
+    private JPanel createField(String title, JTextField field) {
+
+        JLabel label = new JLabel(title);
+        label.setFont(new Font("Arial", Font.BOLD, 11));
+        label.setForeground(GRAY_TEXT);
+
+        JPanel fieldPanel = new JPanel(new BorderLayout(0, 5));
+        fieldPanel.setBackground(WHITE);
+        fieldPanel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        fieldPanel.add(label, BorderLayout.NORTH);
+        fieldPanel.add(field, BorderLayout.CENTER);
+        fieldPanel.setMaximumSize(
+                new Dimension(
+                        Integer.MAX_VALUE,
+                        fieldPanel.getPreferredSize().height
+                )
+        );
+
+        return fieldPanel;
+    }
+
+    private void styleLoginButton(JButton button) {
+
+        button.setFont(new Font("Arial", Font.BOLD, 14));
+        button.setBackground(BLUE);
+        button.setForeground(WHITE);
+        button.setOpaque(true);
+        button.setBorderPainted(false);
+        button.setFocusPainted(false);
+        button.setBorder(new EmptyBorder(12, 15, 12, 15));
+        button.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        button.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        // Stretch to the same width as the fields
+        button.setMaximumSize(
+                new Dimension(
+                        Integer.MAX_VALUE,
+                        button.getPreferredSize().height
+                )
+        );
+
+        button.addMouseListener(
+                new MouseAdapter() {
+
+                    @Override
+                    public void mouseEntered(MouseEvent e) {
+                        button.setBackground(BLUE.darker());
+                    }
+
+                    @Override
+                    public void mouseExited(MouseEvent e) {
+                        button.setBackground(BLUE);
                     }
                 }
         );
